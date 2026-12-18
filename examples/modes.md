@@ -2,9 +2,9 @@
 
 ## Guided for the creative fork
 
-Set the default with `$guided` in the open project. Then ask for a feature.
+Set the default with `$dstack-guided` in the open project. Then ask for a feature.
 
-> $integrate-feature Create a short art card for the missing lighthouse keeper’s desk. The game uses still illustrations only.
+> $dstack-build Create a short art card for the missing lighthouse keeper’s desk. The game uses still illustrations only.
 
 A Guided response might offer the following menu. The fixed requirement is one readable clue in a single frame.
 
@@ -22,15 +22,15 @@ The agent completes the original card with your new idea. It keeps the interrupt
 
 ## Freestyle for a single task
 
-> $craft-master-prompt --freestyle Write an artist prompt for the lighthouse entrance in under 80 words.
+> $dstack-prompt --freestyle Write an artist prompt for the lighthouse entrance in under 80 words.
 
-Expect one finished prompt with the agent's own direction. Your project stays Guided. The override also works in reverse. For example, use `$refine-feature --guided` in a Freestyle project.
+Expect one finished prompt with the agent's own direction. Your project stays Guided. The override also works in reverse. For example, use `$dstack-polish --guided` in a Freestyle project.
 
 ## Check the handoff
 
-Open the same project in a new session. The active handoff should still have exactly one line reading `Craft mode: guided`. A new open creative request should present choices. An exact repair or read-only review should proceed without an unnecessary vote.
+Open the same project in a new session. The active handoff should still have exactly one line reading `dstack mode: guided`. A new open creative request should present choices. An exact repair or read-only review should proceed without an unnecessary vote.
 
-To change the default, invoke `$freestyle`. The setting replaces the old line. The agent should preserve the rest of the handoff. A mode switch alone never approves pending work.
+To change the default, invoke `$dstack-freestyle`. The setting replaces the old line. The agent should preserve the rest of the handoff. A mode switch alone never approves pending work.
 
 ## Teach a preference
 

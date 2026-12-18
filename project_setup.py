@@ -1,4 +1,4 @@
-"""Offline verifier and project installer and safe 1.0 updater for Craft Framework."""
+"""Verify dstack, install project skills or upgrade an existing 1.x project."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -9,10 +9,21 @@ import os
 import tempfile
 
 BASE = Path(__file__).resolve().parent
-PASSIVE = {"maintain-project-state", "maintain-craft-standards"}
-NAMES = sorted(PASSIVE | {"guided", "freestyle", "craft-master-prompt", "craft-roadmap", "extract-vertical-slice",
-                         "integrate-feature", "refine-feature", "stabilize-implementation",
-                         "evaluate-outcome"})
+PASSIVE = {"dstack-state", "dstack-standards"}
+LEGACY_NAMES = {
+    "dstack-prompt": "craft-master-prompt",
+    "dstack-plan": "craft-roadmap",
+    "dstack-slice": "extract-vertical-slice",
+    "dstack-build": "integrate-feature",
+    "dstack-polish": "refine-feature",
+    "dstack-fix": "stabilize-implementation",
+    "dstack-review": "evaluate-outcome",
+    "dstack-guided": "guided",
+    "dstack-freestyle": "freestyle",
+    "dstack-standards": "maintain-craft-standards",
+    "dstack-state": "maintain-project-state",
+}
+NAMES = sorted(LEGACY_NAMES)
 FILES = ("SKILL.md", "agents/openai.yaml")
 
 
@@ -23,8 +34,12 @@ def check(ok, msg):
 
 def verify():
     manifest = json.loads((BASE / "plugin.json").read_text(encoding="utf-8"))
-    check(manifest["name"] == "craft-framework", "Unexpected package name")
-    paths = ["START-HERE.md", "plugin.json", "project_setup.py", "examples/transfer.md", "examples/modes.md", "v1-files.json"]
+    check(manifest["name"] == "dstack", "Unexpected package name")
+    paths = [
+        "START-HERE.md", "plugin.json", "project_setup.py", "examples/transfer.md",
+        "examples/modes.md", "v1-files.json", ".agents/plugins/marketplace.json",
+        ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "gemini-extension.json",
+    ]
     paths += [f"skills/{name}/{file}" for name in NAMES for file in FILES]
     checksums = json.loads((BASE / "checksums.json").read_text(encoding="utf-8"))
     check(set(paths) == set(checksums), "Unexpected file list")
@@ -36,7 +51,8 @@ def verify():
         folder = BASE / "skills" / name
         body = (folder / FILES[0]).read_text(encoding="utf-8")
         ui = (folder / FILES[1]).read_text(encoding="utf-8")
-        check(body.startswith("---\nname: " + name + "\n") and "CRAFT_STANDARDS.md" in body and "Craft mode:" in body, name)
+        check(body.startswith("---\nname: " + name + "\n") and "DSTACK_STANDARDS.md" in body
+              and "DSTACK_STATE.md" in body and "dstack mode:" in body, name)
         check("allow_implicit_invocation: " + str(name in PASSIVE).lower() in ui, name)
         check("$" + name in ui, name)
         if name not in PASSIVE:
@@ -44,38 +60,58 @@ def verify():
     print("Verified 11 skills, modes, memory links, invocation policies and file checksums.")
 
 
-def install(project, preview, upgrade):
+def legacy_files(folder, hashes):
+    """Recognize prior releases without claiming unrelated skills named guided or freestyle."""
+    if not folder.is_dir() or folder.resolve() != folder:
+        return {}
+    found = {}
+    legacy_note = False
+    for file in FILES:
+        path = folder / file
+        if path.is_file() and path.resolve() == path:
+            data = path.read_bytes()
+            if file == "SKILL.md":
+                legacy_note = b"CRAFT_STANDARDS.md" in data or b"Craft mode:" in data
+            if hashlib.sha256(data).hexdigest() in hashes[f"skills/{folder.name}/{file}"]:
+                found[file] = data
+    if found or legacy_note:
+        check(len(found) == len(FILES), f"Edited or missing legacy files. Review {folder}")
+        check(set(folder.iterdir()) == {folder / "SKILL.md", folder / "agents"}
+              and set((folder / "agents").iterdir()) == {folder / FILES[1]},
+              f"Extra files in a legacy skill. Review {folder}")
+    return found
+
+
+def install(project, preview, upgrade, agent):
     root = project.expanduser().resolve(strict=True)
     check(root.is_dir(), "Choose an existing project directory.")
-    dest = root / ".agents" / "skills"
+    dest = root / (".claude" if agent == "claude-code" else ".agents") / "skills"
     for folder in (dest.parent, dest):
-        check(not folder.is_symlink() and (not folder.exists() or folder.is_dir()),
+        check(folder.resolve() == folder and (not folder.exists() or folder.is_dir()),
               f"Expected an ordinary directory: {folder}")
     old = json.loads((BASE / "v1-files.json").read_text(encoding="utf-8"))
     missing, updates = [], {}
     unchanged = 0
     for name in NAMES:
         folder = dest / name
-        check(not folder.is_symlink(), f"Linked destination: {folder}")
+        check(folder.resolve() == folder, f"Linked destination: {folder}")
+        legacy = dest / LEGACY_NAMES[name]
+        previous = legacy_files(legacy, old)
+        if previous:
+            check(not folder.exists(), f"Both versions present. Review {legacy} and {folder}")
+            updates[name] = previous
+            continue
         if not folder.exists():
             missing.append(name)
             continue
-        check(folder.is_dir() and not (folder / "agents").is_symlink(), f"Conflict: {folder}")
-        changes = {}
+        check(folder.is_dir(), f"Conflict: {folder}")
         for file in FILES:
             target = folder / file
-            check(target.is_file() and not target.is_symlink(),
+            check(target.is_file() and target.resolve() == target,
                   f"Missing or linked file. No changes made. Review {target}")
-            current = target.read_bytes()
-            new = (BASE / "skills" / name / file).read_bytes()
-            if current != new:
-                check(hashlib.sha256(current).hexdigest() == old.get(f"skills/{name}/{file}"),
-                      f"Local changes or unknown version. No changes made. Review {target}")
-                changes[target] = (current, new)
-        if changes:
-            updates[name] = changes
-        else:
-            unchanged += 1
+            check(target.read_bytes() == (BASE / "skills" / name / file).read_bytes(),
+                  f"Local changes or unknown version. No changes made. Review {target}")
+        unchanged += 1
     if dest.exists():
         for other in dest.iterdir():
             if other.name in NAMES or other.is_symlink() or not other.is_dir():
@@ -89,9 +125,9 @@ def install(project, preview, upgrade):
     if preview or not (missing or updates):
         print("No changes made.")
         return
-    check(upgrade or not updates, "Version 1.0 files found. Use --upgrade PROJECT. No changes made.")
+    check(upgrade or not updates, "Version 1.x files found. Use --upgrade PROJECT. No changes made.")
     dest.mkdir(parents=True, exist_ok=True)
-    created_files, created_dirs, changed = [], [], []
+    created_files, created_dirs, changed, renamed = [], [], [], []
     try:
         for name in missing:
             folder = dest / name
@@ -103,13 +139,23 @@ def install(project, preview, upgrade):
                 with (folder / file).open("xb") as target:
                     target.write(data)
                 created_files.append((folder / file, data))
-        for changes in updates.values():
-            for path, (previous, new) in changes.items():
+        for name, changes in updates.items():
+            legacy = dest / LEGACY_NAMES[name]
+            folder = dest / name
+            check(legacy_files(legacy, old) == changes and not folder.exists(),
+                  f"Changed during setup. Review {legacy}")
+            legacy.rename(folder)
+            renamed.append((legacy, folder))
+            for file, previous in changes.items():
+                path = folder / file
+                new = (BASE / "skills" / name / file).read_bytes()
                 replace_checked(path, previous, new)
                 changed.append((path, previous, new))
     except (OSError, ValueError):
         for path, previous, new in reversed(changed):
             replace_checked(path, new, previous)
+        for legacy, folder in reversed(renamed):
+            folder.rename(legacy)
         for path, data in reversed(created_files):
             if not path.is_symlink() and path.read_bytes() == data:
                 path.unlink()
@@ -117,7 +163,7 @@ def install(project, preview, upgrade):
             if not any(directory.iterdir()):
                 directory.rmdir()
         raise
-    print("Craft Framework 1.1 installed. Select a project skill by name.")
+    print("dstack installed. Select a project skill by name.")
 
 
 def replace_checked(path, expected, data):
@@ -140,17 +186,19 @@ def replace_checked(path, expected, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--agent", choices=("codex", "gemini-cli", "claude-code"), default="codex",
+                        help="Codex and Gemini CLI share .agents/skills. Claude Code uses .claude/skills.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Verify package only (default)")
     mode.add_argument("--preview", type=Path, metavar="PROJECT", help="Inspect a target without writing")
-    mode.add_argument("--install", type=Path, metavar="PROJECT", help="Install into PROJECT/.agents/skills")
+    mode.add_argument("--install", type=Path, metavar="PROJECT", help="Install project skills")
     mode.add_argument("--upgrade", type=Path, metavar="PROJECT",
-                      help="Install 1.1 and update only recognized, unchanged 1.0 files")
+                      help="Install dstack and migrate recognized, unmodified 1.x skill folders")
     args = parser.parse_args()
     verify()
     project = args.preview or args.install or args.upgrade
     if project:
-        install(project, bool(args.preview), bool(args.upgrade))
+        install(project, bool(args.preview), bool(args.upgrade), args.agent)
 
 
 if __name__ == "__main__":

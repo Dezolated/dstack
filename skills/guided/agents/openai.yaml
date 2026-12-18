@@ -1,6 +1,0 @@
-interface:
-  display_name: "Guided"
-  short_description: "Choose creative directions before the agent proceeds"
-  default_prompt: "Use $guided to set Guided as the creative mode for this project."
-policy:
-  allow_implicit_invocation: false

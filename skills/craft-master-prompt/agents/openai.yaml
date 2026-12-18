@@ -1,6 +1,0 @@
-interface:
-  display_name: "Craft Master Prompt"
-  short_description: "Create a reusable prompt or carry out a brief"
-  default_prompt: "Use $craft-master-prompt to turn my idea into one ready-to-paste prompt. Return the prompt only."
-policy:
-  allow_implicit_invocation: false

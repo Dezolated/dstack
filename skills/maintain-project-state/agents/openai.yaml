@@ -1,6 +1,0 @@
-interface:
-  display_name: "Maintain Project State"
-  short_description: "Keep one concise handoff for ongoing project work"
-  default_prompt: "Use $maintain-project-state to keep a single concise handoff current as we work on this project."
-policy:
-  allow_implicit_invocation: true

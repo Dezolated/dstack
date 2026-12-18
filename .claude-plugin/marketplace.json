@@ -3,10 +3,10 @@
   "owner": {
     "name": "Dezolated"
   },
-  "description": "Craft Framework agent skills for vibe coding projects.",
+  "description": "Seven vibe coding skills, two creative modes and shared project memory for coding agents.",
   "plugins": [
     {
-      "name": "craft-framework",
+      "name": "dstack",
       "source": "./"
     }
   ]

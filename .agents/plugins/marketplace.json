@@ -1,11 +1,11 @@
 {
   "name": "dstack",
   "interface": {
-    "displayName": "Dstack"
+    "displayName": "dstack"
   },
   "plugins": [
     {
-      "name": "craft-framework",
+      "name": "dstack",
       "source": {
         "source": "local",
         "path": "./"
