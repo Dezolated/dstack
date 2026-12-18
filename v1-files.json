@@ -1,0 +1,20 @@
+{
+  "skills/craft-master-prompt/SKILL.md": "150a8a938f5d132fd109833c2a67842fdb813d8635fc0fd4330bdc213a4d5ec5",
+  "skills/craft-master-prompt/agents/openai.yaml": "4009bdb29a4ee5dcd8a11a7dabe5084d29497721b9839c7b21e660a1ddd001ed",
+  "skills/craft-roadmap/SKILL.md": "8101abd0ac7e29f32089a002efcf3f6b72e49adf3e9218c1d658910d5477c4e9",
+  "skills/craft-roadmap/agents/openai.yaml": "55d1031ca4c44690f24352f3ee9bb66696639e89d093ddbe907fe9852258bdb7",
+  "skills/evaluate-outcome/SKILL.md": "10bec04f8f744ac9a68c2af7404917896a7c0a48afc137d1ea0b749ed1c7708b",
+  "skills/evaluate-outcome/agents/openai.yaml": "e5be5f88e6747bc1112963310f0fa2b50628102e7d1b35091b63177c194d243b",
+  "skills/extract-vertical-slice/SKILL.md": "705846e1233c83df40d975dd1bd0ccbe4208a6d3659ab9ba162a0c46af6593ab",
+  "skills/extract-vertical-slice/agents/openai.yaml": "2222bda1dbe9a9a11c6130b99474e7d9e1e850c68971596f373c2d7bc518d301",
+  "skills/integrate-feature/SKILL.md": "7b32b3d39e21e08640adecf80546d5e85215ac85c4badae1d1e0d08a66e1214f",
+  "skills/integrate-feature/agents/openai.yaml": "cc165c7cbe6c73d77ebc90c1241531bfc0659509fd9bb6c21ad7b22f4b43ee81",
+  "skills/maintain-craft-standards/SKILL.md": "af1ed414518bb18f16b4a307832827d6947fe8f936fcd240a164fc2e703b39e3",
+  "skills/maintain-craft-standards/agents/openai.yaml": "aa0b88e92aeebed91f76615a104288c422d23c460098af31cda50670d86b096e",
+  "skills/maintain-project-state/SKILL.md": "324c07ee2f23fb7954ad7f9a057f04bfd388bed2c1e50148d4cdf9e8242361f8",
+  "skills/maintain-project-state/agents/openai.yaml": "a5b1a1e0caaf5a740602391d7dee7bca40edc0644e182fe39d695c9a9fda3d4b",
+  "skills/refine-feature/SKILL.md": "bb47c744dbb725843fbd639ad38517fdebcd9944234d0c441ffeda62e93db654",
+  "skills/refine-feature/agents/openai.yaml": "0c9cef786bc5c69a05ff893c8e967bb2f924ee6b8270d7a41f551e8cdc50d18d",
+  "skills/stabilize-implementation/SKILL.md": "609715faab3617f23a9d73c97e13aabc733dbcc28109be1a966f50acf4e871e6",
+  "skills/stabilize-implementation/agents/openai.yaml": "083a5af44171a4a54f87180a1d62d120e38b6d1658543ee6dc533ee59623bf33"
+}

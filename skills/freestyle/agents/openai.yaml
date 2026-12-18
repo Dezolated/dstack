@@ -1,0 +1,6 @@
+interface:
+  display_name: "Freestyle"
+  short_description: "Delegate creative choices within the current brief"
+  default_prompt: "Use $freestyle to set Freestyle as the creative mode for this project."
+policy:
+  allow_implicit_invocation: false

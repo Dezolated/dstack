@@ -1,0 +1,6 @@
+interface:
+  display_name: "Integrate Feature"
+  short_description: "Expand, build and verify changes within an existing project"
+  default_prompt: "Use $integrate-feature to privately refine and implement this change in the current project, then verify it against the existing experience."
+policy:
+  allow_implicit_invocation: false

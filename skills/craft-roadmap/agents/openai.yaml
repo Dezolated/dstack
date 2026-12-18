@@ -1,0 +1,6 @@
+interface:
+  display_name: "Craft Roadmap"
+  short_description: "Turn an ambitious vision into a step-by-step roadmap"
+  default_prompt: "Use $craft-roadmap to turn this brief into an ambitious, coherent roadmap with a first playable or usable proof and verifiable milestones."
+policy:
+  allow_implicit_invocation: false

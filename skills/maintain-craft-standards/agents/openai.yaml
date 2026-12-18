@@ -1,0 +1,6 @@
+interface:
+  display_name: "Maintain Craft Standards"
+  short_description: "Reuse proven quality standards across related project work"
+  default_prompt: "Use $maintain-craft-standards to apply the relevant project standards and capture transferable lessons from this work."
+policy:
+  allow_implicit_invocation: true

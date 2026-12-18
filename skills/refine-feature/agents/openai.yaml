@@ -1,0 +1,6 @@
+interface:
+  display_name: "Refine Feature"
+  short_description: "Find what feels rough, polish it and compare before and after"
+  default_prompt: "Use $refine-feature to polish this existing feature in place and verify the improvement against the original experience."
+policy:
+  allow_implicit_invocation: false

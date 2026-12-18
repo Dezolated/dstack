@@ -1,0 +1,13 @@
+{
+  "name": "dstack",
+  "owner": {
+    "name": "Dezolated"
+  },
+  "description": "Craft Framework agent skills for vibe coding projects.",
+  "plugins": [
+    {
+      "name": "craft-framework",
+      "source": "./"
+    }
+  ]
+}

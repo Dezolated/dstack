@@ -1,0 +1,6 @@
+interface:
+  display_name: "Evaluate Outcome"
+  short_description: "Inspect real results and improve authorized work"
+  default_prompt: "Use $evaluate-outcome to inspect the result, improve it within scope and verify what changed."
+policy:
+  allow_implicit_invocation: false
