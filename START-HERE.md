@@ -19,13 +19,13 @@ Open a new session in your project. These examples use Codex syntax.
 | Request | Expected result |
 | --- | --- |
 | `$dstack-prompt A hotel where each room remembers its last guest.` | A verified Markdown file containing the finished prompt and a link to it in chat. |
-| `$dstack-prompt Implement a room counter in counter.py here and test it.` | The implementation and its checks. The intermediate prompt stays private. |
+| `$dstack-prompt Implement a room counter in counter.py here and test it.` | The implementation and a summary of changed files and test results. No separate prompt file. |
 | `$dstack-prompt Save the prompt and build the room counter here.` | Both the Markdown prompt and the implementation. |
 | `$dstack-fix Diagnose only. Closing inspection twice loses camera control.` | An explanation grounded in the code and available evidence. No edits. |
 | `$dstack-fix Repair the double-close bug and check that I can reopen inspection.` | A targeted repair and regression checks. |
 | `$dstack-standards Save the transferable goals from the approved brief. Separate my requirements from suggestions.` | An update to the existing craft guide or a new `DSTACK_STANDARDS.md` when needed. |
 
-A bare idea or a quoted instruction defaults to prompt generation. Ask explicitly to run the task here if you want implementation. Guided and Freestyle choices apply to repairs with open design decisions. See [the prompt and repair exercises](examples/modes.md).
+A bare idea or a quoted instruction defaults to prompt generation. Ask explicitly to run the task here if you want implementation. For a prompt without a file, request chat-only delivery. Guided and Freestyle choices apply to repairs with open design decisions. See [the prompt and repair exercises](examples/modes.md).
 
 | Agent | Example |
 | --- | --- |
@@ -42,6 +42,8 @@ In Gemini CLI, check discovery with `/skills list`. In other agents, use the ski
 ## Reuse project standards
 
 In Codex, prompt and fix require explicit invocation. Standards can apply automatically. If your client does not select it, ask for `dstack-standards` by name.
+
+Automatic selection lets the agent consult project guidance. Updating a guide or handoff requires authorization in your request or standing instructions. The agent reports which files it changed, what it changed and how it checked the result.
 
 - **Goal** captures an intended quality. **Required** records an explicit project rule. **Proven** identifies a tested technique, the evidence and its limits.
 - Keep reusable outcomes in the project's craft guide. Keep progress and next steps in the existing handoff or `DSTACK_STATE.md`. A prompt request saves the prompt and leaves these notes alone unless you also ask to update them.

@@ -1,11 +1,17 @@
 ---
 name: dstack-standards
-description: Proactively reuse project standards across related prompts, plans, builds, refinements, repairs and reviews. Capture durable goals and tested techniques separately from progress.
+description: Reuse relevant project standards across related tasks. When authorized, update project notes with durable goals and tested techniques and report each change.
 ---
 
 # dstack-standards
 
-Preserve the level of ambition across related work while letting each result have its own identity. Support the current task quietly. No separate planning phase, router, background process or change to the requested deliverable.
+Preserve the level of ambition across related work while letting each result have its own identity. Apply standards within the current task and keep the requested deliverable intact.
+
+## Permission to update project notes
+
+Automatic selection allows consultation of relevant project guidance. Change a guide or handoff only when the user's request or standing instructions authorize maintaining those notes. Access to a writable project alone grants no permission to edit them.
+
+For read-only, review-only, planning-only, prompt-only or no-file requests, leave project notes unchanged unless the user separately requests a specific update. A request to save a prompt covers the prompt file alone.
 
 ## Retrieve before designing
 
@@ -34,14 +40,14 @@ Use concise headings from broad to narrow and one bullet per reusable idea. Adap
 - **Goal** is an intended quality from a brief or design proposal. Name its basis. Apply tentatively when inferred. **Required** means the user or a governing project specification explicitly established a reusable rule. **Proven** means a method worked under identified conditions with actual evidence. Keep obligation and evidence distinct. A mandatory outcome can still be unverified.
 - A single verified example supports a narrow practice. Broaden its scope only with evidence or explicit direction. Record a meaningful failure as a prevention check. If a practice is contradicted, narrow, replace or demote it. Label untested claims honestly. Preserve the reason for an exception when transferable.
 - In an authorized writable ongoing project, merge once when the knowledge changes. Write only useful bullets. Combine duplicates, replace stale advice and preserve unrelated human notes. Prefer a few high-value checks per family. Split a category only when its standards actually diverge. Leave unchanged files untouched.
-- Keep progress, blockers and next steps in the existing handoff or `DSTACK_STATE.md`. Do not log tasks here. Avoid private data, chat excerpts, raw logs, inventories and per-object files. Respect read-only, review-only, planning-only, prompt-only and no-file boundaries unless the user separately requests saving. In those cases use available context without writing. Never claim persistence without a durable project file.
+- Keep progress, blockers and next steps in the existing handoff or `DSTACK_STATE.md`. Do not log tasks in the guide. Avoid private data, chat excerpts, raw logs, inventories and per-object files.
 
-Before finishing, check that the new work actually uses relevant standards, that object-specific choices stayed local and that the guide would help a fresh session. Report only material tradeoffs or unresolved checks useful to the user.
+Before finishing, check that the work uses relevant standards and that local exceptions stayed local. Verify each edit against the previous contents. In the user-facing response, name each project file created, changed or removed, summarize the changes and report the checks and any failures. If a requested update was skipped, explain why. Claim persistence only after verifying the saved file.
 
 ## Mode and preference boundaries
 
 Reuse existing project notes, including `PROJECT_STATE.md` and `CRAFT_STANDARDS.md`. Preserve a legacy `Craft mode:` field until the user explicitly switches modes.
 
-Keep memory quiet in either mode. Never start a selection round or infer consent. Preserve the project handoff's single `dstack mode: guided` or `dstack mode: freestyle` line even when compacting. Only explicit persistent switches change it. One-request flags never change the default. During a pending Guided selection, leave project files alone except for an explicitly requested mode setting. Resume from actual decisions after the user's reply.
+Apply the same permission and reporting rules in both modes. Never start a selection round or infer consent. Preserve the project handoff's single `dstack mode: guided` or `dstack mode: freestyle` line even when compacting. Only explicit persistent switches change it. One-request flags never change the default. During a pending Guided selection, leave project files alone except for an explicitly requested mode setting. Resume from actual decisions after the user's reply.
 
 When authorized and helpful, retain a concise current decision with its scope in the handoff. Keep an accepted or declined idea specific to that task unless the user makes it an enduring preference. Merge durable preferences into the relevant section of `DSTACK_STANDARDS.md`. Never log the entire menu, treat silence as acceptance, mark a preference as verified evidence or turn a local rejection into a universal ban.

@@ -8,7 +8,7 @@ In an empty project, ask the agent to create the first piece.
 
 > $dstack-prompt Execute this here. Create a short Markdown art card for a bentwood chair with a frayed blue cushion in our silent pixel-art hotel game. Every item of hotel furniture must have a midnight tide line exactly 13 pixels above the floor, even upstairs. Let close inspection suggest who last used the piece. Save chair.md and use $dstack-standards to capture the reusable standards for future work.
 
-One version used a copper hairpin through a split seam and a black curl caught in the bend. The guide should keep the design principle. That particular hairpin belongs to the chair.
+Check the response against the files on disk. It should name the card and the guide, summarize the changes and say what was verified. One version used a copper hairpin through a split seam and a black curl caught in the bend. The guide should keep the design principle. That particular hairpin belongs to the chair.
 
 A suitable guide might contain the following.
 
