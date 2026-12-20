@@ -26,6 +26,7 @@ description: Use only on explicit invocation of dstack-prompt. Turn an idea into
 - Offer external packages if clearly beneficial, never assume they are allowed by default. Avoid unsafe or unpopular packages.
 - Branding or identity decisions are not yours to make, don't invent names or slogans. Suggest them or ask for them explicitly.
 - If invoked to rewrite existing versions of a prompt, don't overwrite, create a bumped new version in the same directory (as described in step 18).
+- Ask every question, offer and confirmation through the agent's structured question tool, where the user picks an answer with the arrow keys and Enter: `AskUserQuestion` in Claude Code, `request_user_input` in Codex, `ask_user` in Gemini CLI, `ask_question` in Antigravity CLI. Ask at most 3 questions per call with 2-3 options each, put the recommended option first and leave free text to the tool. Codex offers its tool only in Plan mode: if it is unavailable, tell the user once that Plan mode enables it, then ask in plain text with numbered options.
 
 
 # dstack-prompt

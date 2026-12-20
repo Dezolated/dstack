@@ -24,6 +24,7 @@ description: Use only on explicit invocation of dstack-roadmap. Create a roadmap
 - Never assume the currently available tools are what's intended for a project. The user has autonomy to adjust/extend the project environment.
 - Assumed limitations should always clearly be stated and checked with user before internalizing them. They might be wrongfully assumed.
 - Never force scope on an idea. Propose it if beneficial. Sometimes roadmaps are short and concise.
+- Ask every question, offer and confirmation through the agent's structured question tool, where the user picks an answer with the arrow keys and Enter: `AskUserQuestion` in Claude Code, `request_user_input` in Codex, `ask_user` in Gemini CLI, `ask_question` in Antigravity CLI. Ask at most 3 questions per call with 2-3 options each, put the recommended option first and leave free text to the tool. Codex offers its tool only in Plan mode: if it is unavailable, tell the user once that Plan mode enables it, then ask in plain text with numbered options.
 
 ### optional dependency (dstack-prompt)
 
