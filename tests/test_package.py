@@ -10,7 +10,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = {"dstack-prompt", "dstack-fix", "dstack-standards"}
+SKILLS = {"dstack-prompt"}
 
 
 def snapshot(folder):
@@ -31,10 +31,10 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0 if success else 1, result.stdout + result.stderr)
         return result.stdout if success else result.stderr
 
-    def test_inventory_and_examples(self):
+    def test_inventory_and_docs(self):
         self.run_setup("--check")
         self.assertEqual({p.parent.name for p in (ROOT / "skills").rglob("SKILL.md")}, SKILLS)
-        docs = [ROOT / "START-HERE.md", *(ROOT / "examples").glob("*.md")]
+        docs = [ROOT / "START-HERE.md"]
         invoked = set()
         for path in docs:
             doc = path.read_text(encoding="utf-8")
@@ -66,14 +66,14 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(list(project.iterdir()), [])
                 self.run_setup("--install", *args)
                 self.assertEqual(snapshot(project / directory / "skills"), snapshot(ROOT / "skills"))
-                self.assertIn("3 unchanged", self.run_setup("--install", *args))
+                self.assertIn(f"{len(SKILLS)} unchanged", self.run_setup("--install", *args))
 
     def test_local_edit_blocks_entire_install(self):
-        folder = self.project / ".agents/skills/dstack-standards"
-        shutil.copytree(ROOT / "skills/dstack-standards", folder)
+        folder = self.project / ".agents/skills/dstack-prompt"
+        shutil.copytree(ROOT / "skills/dstack-prompt", folder)
         (folder / "SKILL.md").write_text("Local notes", encoding="utf-8")
         before = snapshot(self.project)
-        error = self.run_setup("--upgrade", self.project, success=False)
+        error = self.run_setup("--install", self.project, success=False)
         self.assertIn("Local changes", error)
         self.assertEqual(snapshot(self.project), before)
 

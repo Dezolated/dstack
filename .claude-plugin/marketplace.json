@@ -3,7 +3,7 @@
   "owner": {
     "name": "Dezolated"
   },
-  "description": "Save or execute a master prompt, repair defects and reuse project standards across tasks.",
+  "description": "Turn an idea into a self-contained master prompt.",
   "plugins": [
     {
       "name": "dstack",

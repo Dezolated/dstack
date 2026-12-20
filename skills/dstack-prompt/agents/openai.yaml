@@ -1,6 +1,6 @@
 interface:
   display_name: "dstack-prompt"
-  short_description: "Create a reusable prompt or carry out a brief"
+  short_description: "Turn an idea into a master prompt"
   default_prompt: "Use $dstack-prompt to turn my idea into a master prompt, save it as Markdown and link the file."
 policy:
   allow_implicit_invocation: false

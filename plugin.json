@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dstack",
-  "version": "2.0.0",
-  "description": "Save or execute a master prompt, repair defects and reuse project standards across tasks."
+  "version": "3.0.0",
+  "description": "Turn an idea into a self-contained master prompt."
 }
