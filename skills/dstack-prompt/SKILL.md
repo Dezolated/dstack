@@ -24,10 +24,14 @@ description: Use only on explicit invocation of dstack-prompt. Turn an idea into
 - Never start the work on the finished prompt, let the user decide how to move forward after this process is done.
 - Offer subagents for tasks where reasonably beneficial. If user doesn't allow, then perform work in a structured way that would not dilute reasoning.
 - Offer external packages if clearly beneficial, never assume they are allowed by default. Avoid unsafe or unpopular packages.
+- Branding or identity decisions are not yours to make, dont invent names or slogans. Suggest them or ask for them explicitly.
+- If invoked to rewrite existing versions of a prompt, dont overwrite, create a bumped new version in the same directory (as described in step 18).
+
 
 # dstack-prompt
 
 Follow these steps to create a master prompt from a user's initial idea.
+If abailable, read /dstack/knowledge for immediately relevant context. Never pull knowledge that doesnt directly relate the context of the work.
 
 ## Disassemble
 
@@ -52,9 +56,18 @@ Follow these steps to create a master prompt from a user's initial idea.
 13. Check coherence. Is the resulting specification coherent? Does reading it lead to assume that the user's initial request will be satisfied to the fullest extent?
 14. Merge specialists into an overseeing entity that understands the structure of the finished prompt. If beneficial, reassemble or restructure parts of the prompt.
 
+## Unslop (Optional)
+
+15. Offer to run an unslop-pass, where you identify and research common "AI-Slop-" -patterns/-implementation decisions/-shortcuts.
+16. Findings should be stated and offered to be fixed with grounded and reasonable alternatives.
+17. Remember user decisions and identify what they feel is "AI-slop". Save inside /dstack/knowledge/anti-patterns/{category}/list.md
+
+Categories should be generically split overarching separations of relevant domains. Adding or deleting entries from the slop lists should always be approved by the user.
+
 ## Freeze
 
-15. Freeze the prompt, version it. Write it into a Markdown file for the user to review.
+18. Freeze the prompt, version it. Write it into a Markdown file for the user to review.
 
 If the project has existing documentation management rules, respect those and suggest where to place the prompt.
-If not, default to `dstack/prompts/prompt.md` in the project root.
+If not, default to `dstack/prompts/{concise-promptname}.{version}.md` in the project root.
+
