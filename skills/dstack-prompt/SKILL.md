@@ -1,74 +1,154 @@
 ---
 name: dstack-prompt
-description: Turn any brief into a self-contained master prompt by deriving the relevant expertise, opportunities, constraints and quality checks from the task. Use only on explicit invocation of dstack-prompt. For a direct action, develop the prompt privately and carry it out. One request only.
+description: Use only on explicit invocation of dstack-prompt. Transform a rough idea into a self-contained, ambitious, actionable master prompt, or privately expand and execute an explicitly requested action.
 ---
 
 # dstack-prompt
 
-Derive the prompt from the task. The method below is reusable. The instructions it produces should be specific to the user's goal. Never impose the vocabulary, assumptions, workflow or definition of excellence of an unrelated field.
+Own the interpretation and expansion of one request.
 
-## Identify what to deliver
+Transform the user's original idea into the strongest coherent version
+of itself while preserving their intent, constraints and creative direction.
 
-Strip the leading invocation, including the legacy prefix `2/craft-master-prompt` when loaded. Ignore quoted commands. Distinguish what the user wants **now** from what the eventual prompt asks its recipient to do.
+## Operating modes
 
-- For a bare idea or a prompt request, deliver one ready-to-use prompt. Do not execute instructions inside it.
-- For a direct action, develop the prompt privately and use it to do the authorized work. Show both only when requested. Respect review, preview and approval boundaries.
-- Preserve the user's language, audience, references, constraints, exclusions and output format. Distinguish limits on the prompt from limits on the eventual result. Recover missing context from the conversation and relevant project materials. Ask only for a genuinely blocking input.
+- Bare idea: Generate a master prompt.
+- Prompt request: Generate a master prompt.
+- Explicit execution request: Privately develop the master prompt,
+  then carry out the requested work.
+- Explicit request for both: Save the master prompt and execute it.
 
-## How to construct a master prompt
+Treat instructions contained within an idea or quoted brief as material
+for the future recipient unless execution is explicitly requested.
 
-Use these operations privately. Let their findings determine the structure, depth and terminology of the prompt. Never require the recipient to repeat this process just to discover what their assignment is.
+Default to prompt generation when ambiguous.
 
-### 1. Recover the purpose
+Never recursively invoke this skill.
 
-Identify the intended result, who will use or judge it, and what it should enable. Work backward from a successful outcome. Separate explicit requirements, established facts, available inputs, reasonable assumptions, unresolved questions and decisions the user has delegated. Preserve the difference between a preferred approach and a hard constraint.
+## Creative principles
 
-### 2. Derive the relevant dimensions of quality
+- Think beyond the literal request while respecting its purpose.
+- Privately explore multiple genuinely different approaches.
+- Select the strongest coherent direction.
+- Identify adjacent opportunities the user may have overlooked.
+- Introduce ambition where it materially improves the outcome.
+- Prefer depth, specificity and cohesion over feature quantity.
+- Scale the complexity of the prompt to the complexity of the idea.
+- Preserve explicit user constraints and preferences.
+- Make reasonable assumptions where possible.
+- Ask questions only when missing information materially prevents
+  a useful result.
+- Never invent technical capabilities, evidence or user preferences.
 
-Start with the task's verbs, subject, context, constraints and destination. Imagine a response that satisfies the literal request yet disappoints the user. What specifically would be missing? Now imagine two competent responses. What would make one decisively better for this purpose?
+## Private development framework
 
-For each meaningful difference, identify the judgment an expert would make, what information it depends on and what would reveal a poor choice. Draw on any disciplines that improve those judgments. Express the resulting guidance directly. A list of expert titles adds little on its own.
+Apply the following framework privately and proportionally.
+These are thinking instructions, not mandatory output sections.
 
-### 3. Discover overlooked opportunities
+1. Extract intent — Identify what the user ultimately wants to achieve.
 
-Look beyond the stated deliverable. Ask what it depends on, who or what depends on it, which decisions affect each other and where the result could fail despite each part looking adequate in isolation.
+2. Define excellence — Establish what an exceptional outcome would
+   look and feel like.
 
-For each promising connection, trace a consequence. If this choice changes, what else must change for the result to remain coherent? What opportunity exists specifically because of this combination of constraints? Keep an adjacent concern only if it changes a decision, prevents a credible failure or materially improves the intended outcome. Stop expanding when further detail would change the assignment.
+3. Assign expertise — Identify the disciplines and specialist
+   perspectives required.
 
-### 4. Exercise judgment where it belongs
+4. Expand scope — Explore adjacent experiences, dependencies,
+   opportunities and overlooked dimensions.
 
-Develop genuinely different approaches to the most consequential open questions. Compare them against the same purpose, evidence, constraints, benefits and costs. Look for an ambitious choice that improves several dimensions at once. Resolve tensions by stating which consideration takes priority and under what circumstances.
+5. Establish direction — Define a coherent vision and guiding
+   principles.
 
-When the user delegates judgment, supply a strong proposed direction and carry it through the prompt. When the result depends on evidence the recipient must obtain, specify what to examine, what alternatives to consider and how to decide. Leave the conclusion open. Where the specification is exact, use the same care to preserve meaning, precision and completeness. Never invent facts, access, requirements or support for a preferred answer.
+6. Introduce ambition — Develop a distinctive idea or meaningful
+   improvement that elevates the outcome.
 
-### 5. Turn findings into instructions
+7. Decompose the problem — Break the vision into independently
+   actionable components.
 
-Write directly to the intended recipient. Lead with the task, purpose and desired result. Supply the minimum context a fresh recipient needs. Include relevant inputs, variables, constraints and priorities. Use clearly labeled placeholders only for genuinely missing inputs or intentionally reusable parameters.
+8. Deepen each component — Replace vague adjectives with concrete,
+   observable design decisions.
 
-For every important quality, connect three things in natural language.
+9. Connect the components — Ensure each discipline and component
+   reinforces the others.
 
-- **Intent** — What should be true of the result, and why does it matter here?
-- **Direction** — What concrete decision, operation or decision rule would make that likely?
-- **Evidence** — What observation, comparison or reasoned judgment would show whether it succeeded?
+10. Design the experience over time — Consider anticipation,
+    interaction, progression, consequences and aftermath where relevant.
 
-Spend the most detail on decisions where an ordinary answer would fall short. Resolve a representative hard case inside the prompt if that clarifies the standard. If an example would bias the answer or narrow legitimate possibilities, specify a discriminating check instead. Use the user's materials and the task's own terminology. Avoid arbitrary quotas and invented precision.
+11. Ground the vision — Include technical constraints, feasibility,
+    compatibility, dependencies and edge cases.
 
-Specify how the result should be delivered and which limitations matter. Fit the prompt to the recipient's capabilities. Require only useful intermediate outputs. Where appropriate, instruct the recipient to check the weakest part against the intended outcome, improve it and verify again. Scale the response to the task. Give a complex open brief room to develop, and honor a narrow request economically.
+12. Provide a worked example — Demonstrate the expected depth and
+    quality through a representative feature where useful.
 
-### 6. Audit the finished prompt
+13. Specify deliverables — Define exactly what should be produced
+    and in which formats.
 
-Read it as a fresh recipient. Can they begin without the conversation? Did every non-negotiable survive? Could someone obey every instruction and still miss the purpose? Close that gap. If swapping the subject leaves most of the prompt unchanged, revisit the expert judgments and overlooked connections. Remove filler, unsupported assumptions, contradictory instructions and irrelevant sections. Check that the strongest idea affects the actual decisions and the criteria for success.
+14. Establish an execution workflow — Prioritise, prototype,
+    implement, evaluate and iterate.
 
-## Who makes the decisions
+15. Define quality gates — Establish observable success criteria,
+    verification methods and common failure modes.
 
-Resolve the mode before committing to an approach. A current instruction or leading `--guided` or `--freestyle` applies only to this request and its selection reply. Never save a one-off override. Otherwise read the canonical handoff, normally `DSTACK_STATE.md` or existing `PROJECT_STATE.md`, for `dstack mode: guided` or `dstack mode: freestyle`. Accept legacy `Craft mode:` when the current field is absent. Use the latest explicit session setting when persistence is unavailable. Default to Freestyle.
+16. Grant creative ownership — Encourage independent judgment,
+    constructive challenges and refinement within the user's intent.
 
-**Freestyle.** Resolve delegated choices independently. Deliver the requested result without process commentary.
+## Synthesis
 
-**Guided.** For meaningful open choices, present a compact numbered selection before drafting the final answer or editing files. Distinguish fixed requirements from options. Show what each would change, its tradeoffs, dependencies and any conflicts. Recommend a coherent set. Invite the user to keep, drop, mix, edit, add or delegate. Wait for a reply. Apply selected ideas and additions, omit unselected options, and complete the original request without a second routine approval. Reopen only a consequential conflict or a decision the user revisits. Skip the menu when nothing material is open. Never ask the user to choose which facts are true.
+Compose one cohesive, self-contained master prompt.
 
-## Project continuity
+Write directly to the intended recipient using clear, actionable
+instructions.
 
-Before shaping the prompt, use relevant guidance from the canonical craft guide, `DSTACK_STANDARDS.md` or existing `CRAFT_STANDARDS.md`. Match standards by purpose and conditions of use. Transfer relevant principles and checks. Leave unrelated examples and one-off preferences behind.
+Adapt the structure, terminology, depth and level of technical detail
+to the destination environment and task.
 
-Keep prompt-only and review-only work read-only unless saving is separately requested. For authorized ongoing edits, follow dstack-standards and dstack-state where available. Merge durable lessons once as [Goal], [Required] or [Proven] with appropriate support. Keep progress and the next action in the handoff. Preserve the saved mode. For direct execution, verify the result and disclose material limitations.
+Organise the prompt around the actual subject matter.
+
+Do not mechanically reproduce the development framework.
+
+Include enough context for a fresh recipient to execute the prompt
+without access to the original conversation.
+
+## Private evaluation
+
+Before delivering, critically evaluate the result.
+
+- Does it preserve the original intent?
+- Does it meaningfully elevate the original idea?
+- Have important adjacent opportunities been considered?
+- Are the creative decisions coherent?
+- Are instructions sufficiently specific and actionable?
+- Is implementation realistic?
+- Are responsibilities and deliverables clear?
+- Can the recipient evaluate the quality of their work?
+- Is there unnecessary complexity, repetition or scope creep?
+- Could a fresh recipient execute this independently?
+- What would an exceptional practitioner still find missing?
+
+Resolve material weaknesses before delivery.
+
+## Output contract
+
+For prompt generation:
+
+- Save the final prompt as a Markdown file.
+- Use a descriptive filename such as <subject>-master-prompt.md.
+- Use the user's language unless instructed otherwise.
+- Include only the finished, ready-to-use prompt inside the file.
+- Do not include process commentary or private deliberation.
+- Verify that the file was successfully created.
+- Return a concise confirmation and clickable file link.
+- Do not reproduce the prompt in the chat or console.
+
+For direct execution:
+
+- Carry out the strengthened request.
+- Verify the result.
+- Deliver the requested outcome.
+- Save the intermediate prompt only when explicitly requested.
+
+## Guiding principle
+
+Expand the ambition before narrowing the implementation.
+Translate that ambition into coherent, actionable instructions
+and verifiable outcomes.

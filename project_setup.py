@@ -9,19 +9,11 @@ import os
 import tempfile
 
 BASE = Path(__file__).resolve().parent
-PASSIVE = {"dstack-state", "dstack-standards"}
+PASSIVE = {"dstack-standards"}
 LEGACY_NAMES = {
     "dstack-prompt": "craft-master-prompt",
-    "dstack-plan": "craft-roadmap",
-    "dstack-slice": "extract-vertical-slice",
-    "dstack-build": "integrate-feature",
-    "dstack-polish": "refine-feature",
     "dstack-fix": "stabilize-implementation",
-    "dstack-review": "evaluate-outcome",
-    "dstack-guided": "guided",
-    "dstack-freestyle": "freestyle",
     "dstack-standards": "maintain-craft-standards",
-    "dstack-state": "maintain-project-state",
 }
 NAMES = sorted(LEGACY_NAMES)
 FILES = ("SKILL.md", "agents/openai.yaml")
@@ -40,6 +32,8 @@ def verify():
         "examples/modes.md", "v1-files.json", ".agents/plugins/marketplace.json",
         ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "gemini-extension.json",
     ]
+    check({p.name for p in (BASE / "skills").iterdir() if p.is_dir()} == set(NAMES),
+          "Unexpected or missing skill directory")
     paths += [f"skills/{name}/{file}" for name in NAMES for file in FILES]
     checksums = json.loads((BASE / "checksums.json").read_text(encoding="utf-8"))
     check(set(paths) == set(checksums), "Unexpected file list")
@@ -51,17 +45,21 @@ def verify():
         folder = BASE / "skills" / name
         body = (folder / FILES[0]).read_text(encoding="utf-8")
         ui = (folder / FILES[1]).read_text(encoding="utf-8")
-        check(body.startswith("---\nname: " + name + "\n") and "DSTACK_STANDARDS.md" in body
-              and "DSTACK_STATE.md" in body and "dstack mode:" in body, name)
-        check("allow_implicit_invocation: " + str(name in PASSIVE).lower() in ui, name)
-        check("$" + name in ui, name)
-        if name not in PASSIVE:
-            check("--guided" in body and "--freestyle" in body, name)
-    print("Verified 11 skills, modes, memory links, invocation policies and file checksums.")
+        check(body.startswith(f"---\nname: {name}\ndescription: ") and "\n---\n" in body,
+              f"Invalid skill header: {name}")
+        policy = str(name in PASSIVE).lower()
+        check(f"  allow_implicit_invocation: {policy}" in ui.splitlines() and "$" + name in ui,
+              f"Invalid invocation metadata: {name}")
+        if name in {"dstack-fix", "dstack-standards"}:
+            check(all(key in body for key in ("DSTACK_STANDARDS.md", "DSTACK_STATE.md", "dstack mode:")),
+                  f"Missing project guidance: {name}")
+        if name == "dstack-fix":
+            check("--guided" in body and "--freestyle" in body, "Missing repair modes")
+    print(f"Verified {len(NAMES)} skills, invocation policies and file checksums.")
 
 
 def legacy_files(folder, hashes):
-    """Recognize prior releases without claiming unrelated skills named guided or freestyle."""
+    """Recognize unmodified Craft Framework skills that have a current equivalent."""
     if not folder.is_dir() or folder.resolve() != folder:
         return {}
     found = {}

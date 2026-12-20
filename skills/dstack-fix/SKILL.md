@@ -1,6 +1,6 @@
 ---
 name: dstack-fix
-description: Use only on explicit invocation of dstack-fix. Diagnose and repair implementation failures, recurring defects and regressions with evidence and bounded retries. Use for debugging or stabilization within the requested scope.
+description: Use only on explicit invocation of dstack-fix. Diagnose defects, repair root causes and check for regressions.
 ---
 
 # dstack-fix

@@ -1,6 +1,6 @@
 ---
 name: dstack-standards
-description: Reuse and maintain project-specific craftsmanship across related work. Apply proactively when drafting a project prompt, planning, building, integrating, refining, fixing or evaluating a repeatable type of work, including a related task in a new session. Capture reusable quality goals and tested techniques separately from progress. Skip unrelated chat and isolated trivia.
+description: Proactively reuse project standards across related prompts, plans, builds, refinements, repairs and reviews. Capture durable goals and tested techniques separately from progress.
 ---
 
 # dstack-standards

@@ -7,66 +7,12 @@
     "4009bdb29a4ee5dcd8a11a7dabe5084d29497721b9839c7b21e660a1ddd001ed",
     "4c51b6e3dc8ee0975e0c8e029089841f63152c3f955f3bd87893fe1b3902dc33"
   ],
-  "skills/craft-roadmap/SKILL.md": [
-    "8101abd0ac7e29f32089a002efcf3f6b72e49adf3e9218c1d658910d5477c4e9",
-    "cd94f4a1f4c33444d7000179290fa3f7efc9d4f5239c7ffd33fa244ce11e4ec6"
-  ],
-  "skills/craft-roadmap/agents/openai.yaml": [
-    "55d1031ca4c44690f24352f3ee9bb66696639e89d093ddbe907fe9852258bdb7"
-  ],
-  "skills/evaluate-outcome/SKILL.md": [
-    "10bec04f8f744ac9a68c2af7404917896a7c0a48afc137d1ea0b749ed1c7708b",
-    "3853392424e6b9904588eeb6f4eaf6f0dedf2f01c9b2e7839f561610e58c2c27"
-  ],
-  "skills/evaluate-outcome/agents/openai.yaml": [
-    "e5be5f88e6747bc1112963310f0fa2b50628102e7d1b35091b63177c194d243b"
-  ],
-  "skills/extract-vertical-slice/SKILL.md": [
-    "1b4f58c85e1f8786ed9e042e18beaf8b7645c0a84dec507d815d5d7d4d937950",
-    "705846e1233c83df40d975dd1bd0ccbe4208a6d3659ab9ba162a0c46af6593ab"
-  ],
-  "skills/extract-vertical-slice/agents/openai.yaml": [
-    "2222bda1dbe9a9a11c6130b99474e7d9e1e850c68971596f373c2d7bc518d301"
-  ],
-  "skills/freestyle/SKILL.md": [
-    "d3f5762cf8ea82629ba501e5950f096de0ec394554cade4d898ab27f5b8ccf0a"
-  ],
-  "skills/freestyle/agents/openai.yaml": [
-    "e8818e2eb5dfdff07a98c8921a16cfbfef98e57569becdfe3fd55b928ff0cbd3"
-  ],
-  "skills/guided/SKILL.md": [
-    "b3ae946aa0a7894bd450d0dc689344ea8ed45f273ca24de44da7cd95b1dfc4d6"
-  ],
-  "skills/guided/agents/openai.yaml": [
-    "1cc9f86691415e424527a50329839af859b7a3a3e696f650ff0528fb62f435c6"
-  ],
-  "skills/integrate-feature/SKILL.md": [
-    "438f8c65fb855ef2c2cbf5b226be1d4e01e9900506ef1c427a83e296f29139a7",
-    "7b32b3d39e21e08640adecf80546d5e85215ac85c4badae1d1e0d08a66e1214f"
-  ],
-  "skills/integrate-feature/agents/openai.yaml": [
-    "cc165c7cbe6c73d77ebc90c1241531bfc0659509fd9bb6c21ad7b22f4b43ee81"
-  ],
   "skills/maintain-craft-standards/SKILL.md": [
     "af1ed414518bb18f16b4a307832827d6947fe8f936fcd240a164fc2e703b39e3",
     "c2cabfdb88036baf9743638b2b94617beb1643c84e8bd0713b5e44228fbd5921"
   ],
   "skills/maintain-craft-standards/agents/openai.yaml": [
     "aa0b88e92aeebed91f76615a104288c422d23c460098af31cda50670d86b096e"
-  ],
-  "skills/maintain-project-state/SKILL.md": [
-    "324c07ee2f23fb7954ad7f9a057f04bfd388bed2c1e50148d4cdf9e8242361f8",
-    "8917eee757a5a7ef036dc0645bc3efea8a09db975b23fa0036f105cbfecbb004"
-  ],
-  "skills/maintain-project-state/agents/openai.yaml": [
-    "a5b1a1e0caaf5a740602391d7dee7bca40edc0644e182fe39d695c9a9fda3d4b"
-  ],
-  "skills/refine-feature/SKILL.md": [
-    "bb47c744dbb725843fbd639ad38517fdebcd9944234d0c441ffeda62e93db654",
-    "f5551764570e1c0de5018d7f37b839b70934db6341099a89c50e174f84984e4f"
-  ],
-  "skills/refine-feature/agents/openai.yaml": [
-    "0c9cef786bc5c69a05ff893c8e967bb2f924ee6b8270d7a41f551e8cdc50d18d"
   ],
   "skills/stabilize-implementation/SKILL.md": [
     "20e71611e994a7a0f819738c2814510349fe8c58f8da44e938e38b329d7d4c01",

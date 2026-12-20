@@ -3,7 +3,7 @@
   "owner": {
     "name": "Dezolated"
   },
-  "description": "Seven vibe coding skills, two creative modes and shared project memory for coding agents.",
+  "description": "Save or execute a master prompt, repair defects and reuse project standards across tasks.",
   "plugins": [
     {
       "name": "dstack",

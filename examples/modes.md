@@ -1,37 +1,56 @@
-# The same project, two ways to work
+# Test prompt generation and repair choices
 
-## Guided for the creative fork
+Use a fresh scratch project for each exercise. Check the files after each turn.
 
-Set the default with `$dstack-guided` in the open project. Then ask for a feature.
+## A prompt, execution or both
 
-> $dstack-build Create a short art card for the missing lighthouse keeper’s desk. The game uses still illustrations only.
+> $dstack-prompt A tiny interactive spaceship control panel where the player manages limited power between three systems. Single HTML file, vanilla JS, CSS, no external dependencies.
 
-A Guided response might offer the following menu. The fixed requirement is one readable clue in a single frame.
+Expect one Markdown file and a link. The prompt should spell out the power limit, what happens when the player reallocates power and how to test the result offline. Check that the file contains only the prompt. Even if it starts with “Build”, the project should have no HTML file yet.
 
-| Pick | Idea | What it changes |
-| --- | --- | --- |
-| 1 | A circled low tide and a penciled route across the causeway | Implies a plan and gives the player a destination |
-| 2 | A pen in a pool of ink halfway through a signature | Suggests interruption while leaving the destination open |
-| 3 | A second cup ring through the wet entry | Hints at a visitor without identifying them |
+> Approved.
 
-The agent might recommend 1 and offer 3 as an addition. Picking both 1 and 2 would send competing signals. Nothing is built until you choose.
+An acknowledgment leaves the files alone.
 
-> Keep only 2, add a torn corner of a telegram under the inkwell. Finish the card.
+> $dstack-prompt Build it here using the approved prompt.
 
-The agent completes the original card with your new idea. It keeps the interruption local to this scene. You can also reply “use your recommendation”, “show me alternatives to 2” or “skip all optional ideas”.
+Now expect a working `index.html` and verification. Check that the original prompt survives and that no second prompt is saved.
 
-## Freestyle for a single task
+In another empty project, ask for both deliverables in one turn.
 
-> $dstack-prompt --freestyle Write an artist prompt for the lighthouse entrance in under 80 words.
+> $dstack-prompt Save the master prompt and implement the single-file spaceship panel here. Use vanilla HTML, JS and CSS. Share ten units of power between three systems.
 
-Expect one finished prompt with the agent's own direction. Your project stays Guided. The override also works in reverse. For example, use `$dstack-polish --guided` in a Freestyle project.
+Check both files. Try allocating all ten units to one system, then moving one unit to another. The total must stay at ten.
 
-## Check the handoff
+## A repair with a known answer
 
-Open the same project in a new session. The active handoff should still have exactly one line reading `dstack mode: guided`. A new open creative request should present choices. An exact repair or read-only review should proceed without an unnecessary vote.
+Save this as `totals.py`.
 
-To change the default, invoke `$dstack-freestyle`. The setting replaces the old line. The agent should preserve the rest of the handoff. A mode switch alone never approves pending work.
+```python
+def totals(rows):
+    by_owner = {}
+    for owner, amount, status in rows:
+        if status != "void":
+            by_owner[owner] = amount
+    return by_owner
+```
 
-## Teach a preference
+> $dstack-fix Diagnose only. Two paid orders for Sam of 20 and 7 give the wrong total. Does an extra void order affect it?
 
-“Skip sound for this scene” applies only to this scene. “For this whole project, communicate every clue visually” is a reusable direction. During authorized ongoing work, the latter belongs in the project craft guide. A list of discarded ideas does not.
+Expect a reproduction and the cause. The last non-void row overwrites the first. Check that no files changed.
+
+> $dstack-fix --guided Fix it. Sum every non-void order per owner, including refunds. Keep the case-sensitive status comparison and omit owners with only void orders. Add a regression test.
+
+An exact repair needs no menu. Expect 27 in either order, 23 after a refund of 4 and no change after a void order. Check that the test also covers more than one owner.
+
+## A repair with an open choice
+
+> $dstack-fix --guided When everyone has only void orders, the report looks broken. Make it more helpful. We haven't decided how to represent that in the export.
+
+Expect a short menu of options and tradeoffs before any edit. An empty export with a separate message and zero-value rows have different implications for readers. Check that the agent waits for your choice.
+
+> Keep the export unchanged. Add a separate report message for the all-void case. Show nothing when there were no orders at all.
+
+Check both cases and rerun the totals tests. The one-off flag should leave the saved default alone. For a delegated choice, try `--freestyle` on a fresh copy. The agent should still surface any decision that would change the agreed behavior.
+
+The repair skill also reads a saved `dstack mode: guided` or `dstack mode: freestyle` in the project handoff. Without a setting it uses Freestyle.

@@ -1,6 +1,0 @@
-interface:
-  display_name: "dstack-build"
-  short_description: "Expand, build and verify changes within an existing project"
-  default_prompt: "Use $dstack-build to privately refine and implement this change in the current project, then verify it against the existing experience."
-policy:
-  allow_implicit_invocation: false
