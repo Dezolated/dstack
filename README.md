@@ -5,7 +5,9 @@ Might turn your idea into something great. Probably will.
 ```
 npx skills add Dezolated/dstack
 ```
-Optional
+--- 
+Optional:   
+
 Create a roadmap using /dstack-roadmap {Your sloppy idea}.
 Recommended for either large projects that you dont want to oneshot,
 or when you want to check in progress between steps.
