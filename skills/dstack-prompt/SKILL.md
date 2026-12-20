@@ -24,14 +24,14 @@ description: Use only on explicit invocation of dstack-prompt. Turn an idea into
 - Never start the work on the finished prompt, let the user decide how to move forward after this process is done.
 - Offer subagents for tasks where reasonably beneficial. If user doesn't allow, then perform work in a structured way that would not dilute reasoning.
 - Offer external packages if clearly beneficial, never assume they are allowed by default. Avoid unsafe or unpopular packages.
-- Branding or identity decisions are not yours to make, dont invent names or slogans. Suggest them or ask for them explicitly.
-- If invoked to rewrite existing versions of a prompt, dont overwrite, create a bumped new version in the same directory (as described in step 18).
+- Branding or identity decisions are not yours to make, don't invent names or slogans. Suggest them or ask for them explicitly.
+- If invoked to rewrite existing versions of a prompt, don't overwrite, create a bumped new version in the same directory (as described in step 18).
 
 
 # dstack-prompt
 
 Follow these steps to create a master prompt from a user's initial idea.
-If abailable, read /dstack/knowledge for immediately relevant context. Never pull knowledge that doesnt directly relate the context of the work.
+If available, read /dstack/knowledge for immediately relevant context. Never pull knowledge that doesn't directly relate to the context of the work.
 
 ## Disassemble
 
