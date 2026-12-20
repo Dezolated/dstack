@@ -1,10 +1,14 @@
-Nice suite for vibecoding when you dont have specific constraints.
+Suite for vibecoding when you dont have specific constraints.
 Eliminates ambiguity and lack of ambition when prompts lack depth.
 Might turn your idea into something great. Probably will.
 
 ```
 npx skills add Dezolated/dstack
 ```
+Optional
+Create a roadmap using /dstack-roadmap {Your sloppy idea}.
+Recommended for either large projects that you dont want to oneshot,
+or when you want to check in progress between steps.
 
 1. /dstack-prompt {Your sloppy idea}
 2. /clear
