@@ -10,7 +10,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = {"dstack-prompt"}
+SKILLS = {"dstack-prompt", "dstack-roadmap"}
 
 
 def snapshot(folder):

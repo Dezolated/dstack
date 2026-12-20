@@ -4,8 +4,10 @@
   ".claude-plugin/plugin.json": "943430e3236de994de2fb56d64b93538eaabef38ac63617136891450f7708aad",
   "gemini-extension.json": "67aa34e9cc0484a79b155b2ec40e464805fb37dc2dab6829245a32e7d9371e4b",
   "plugin.json": "18788dee955e3d3e3a5be6ce7c2cb4680bfa1f3ab17c0896e174721e1d1ace1e",
-  "project_setup.py": "8122198b28f776080535f8cda674e8fd769d799ef059679fc3df8249d915808c",
+  "project_setup.py": "9314c0f923c4257bd42fadc7b8ca065bad0a2b85ffc95685ff5357df8ccd4af4",
   "skills/dstack-prompt/agents/openai.yaml": "b3615701a1a30df1394daa7e901bdd514ca9e0a5fd6cfdd76ffd2d2728f22d65",
-  "skills/dstack-prompt/SKILL.md": "635a7da5315ae9755e5c44fb9988b30146e384b7d97ff8841076c48461b6357e",
+  "skills/dstack-prompt/SKILL.md": "e8152830b06249d47fd672b2ad9d2acdea898a75f224bea6e880cdbf22577952",
+  "skills/dstack-roadmap/agents/openai.yaml": "911a3f16a08110dca238b9c2e1098a05b3857dba0a906c8a9114f35fbe21f129",
+  "skills/dstack-roadmap/SKILL.md": "7e6db11fbb9b1ca3e163fb5ac198ccac2cf22cd9a10067c531f44608db650065",
   "START-HERE.md": "87a46451b60b571c4ab8b458e794a77c83c14429965c5444139cd879b95183e9"
 }

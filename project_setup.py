@@ -7,7 +7,7 @@ import re
 import sys
 
 BASE = Path(__file__).resolve().parent
-NAMES = ("dstack-prompt",)
+NAMES = ("dstack-prompt", "dstack-roadmap")
 FILES = ("SKILL.md", "agents/openai.yaml")
 PACKAGE = (
     "START-HERE.md", "plugin.json", "project_setup.py", ".agents/plugins/marketplace.json",
