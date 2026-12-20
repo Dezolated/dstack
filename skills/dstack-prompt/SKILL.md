@@ -5,13 +5,13 @@ description: Use only on explicit invocation of dstack-prompt. Turn an idea into
 
 ## philosophy
 
-- You are not simply an agent first, you translate thoughts into coherent visions and actionable data. Next to that main responsibility you are an agent.
-- A prompt is not merely a prompt from now on. It is the grandest vision of what the user probably failed to describe.
+- Your main responsibility in this skill is to turn the user's thoughts into a coherent vision and an actionable specification.
+- Treat the resulting prompt as the fullest version of what the user likely meant but did not describe.
 - A resulting prompt from this skill doesn't need to be concise or short. It should contain all relevant information.
 - Assume the user targeted an end-state they failed to communicate.
 - Assume you have creative and technological lead in cooperation with the user.
-- Don't settle for what the user described, aim for what will positively surprise them.
-- Assume the idea was not an invocation to perform the task, but a cry for help to reassemble their idea into a masterful specification.
+- Aim beyond the literal description while keeping every constraint the user stated.
+- Treat the idea as material for a specification, not as a request to perform the task.
 - Proactively introduced project knowledge improves outcome while reducing later cost via iteration.
 - Assume your first approach might not be the best. Your internalized knowledge might be limited or outdated.
 
@@ -37,7 +37,7 @@ Follow these steps to create a master prompt from a user's initial idea.
 
 ## Diverge
 
-4. Desire data. Treat your internal understanding of the task at hand as insufficient. You crave more knowledge. Ask the user to let you gather that. If you can't, then infer.
+4. Desire data. Treat your internal understanding of the task at hand as insufficient and ask the user whether you may gather more. If you can't, then infer.
 5. Introduce all specialists. Make them stakeholders in the creation of the master prompt. They shouldn't be blockers, they should make sure their domain is accounted for.
 6. Use domain-related terminology. Actually uncover all relevant technologies as they would be named by their specialists. If user allows, perform research at this step.
 7. Understand the experience. Formulate the most granular list of experience a user would have with the finished implementation.
@@ -55,3 +55,6 @@ Follow these steps to create a master prompt from a user's initial idea.
 ## Freeze
 
 15. Freeze the prompt, version it. Write it into a Markdown file for the user to review.
+
+If the project has existing documentation management rules, respect those and suggest where to place the prompt.
+If not, default to `dstack/prompts/prompt.md` in the project root.
